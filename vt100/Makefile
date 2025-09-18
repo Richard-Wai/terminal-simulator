@@ -5,6 +5,12 @@ ifeq "$(shell uname)" "Darwin"
 else
  LDFLAGS += -lGL
 endif
+
+#required for common/pty.c baud rates
+ifeq "$(shell uname)" "FreeBSD"
+ CFLAGS += -D__BSD_VISIBLE
+endif
+
 #For gcc: CFLAGS=-O3 -flto
 #For clang: CFLAGS=-Ofast
 check: vt100 ../test/test.sh

@@ -6,6 +6,11 @@ else
  LDFLAGS += -lGL
 endif
 
+#required for common/pty.c baud rates
+ifeq "$(shell uname)" "FreeBSD"
+ CFLAGS += -D__BSD_VISIBLE
+endif
+
 SRC=main.c cpu.c rom.c timing.c video.c keyboard.c render.c uart.c \
 	../common/pty.c ../common/event.c ../common/rs232.c \
 	../common/sdl.c ../common/opengl.c ../common/logger.c \
