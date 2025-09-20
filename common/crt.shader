@@ -8,7 +8,8 @@ uniform int pixcolor;
 float gauss (float x, float sigma)
 {
   x /= sigma;
-  return exp (-0.5 * x * x) / sigma / 6.2832;
+  return exp (-0.46 * x * x) / sigma / 6.2832;
+  //return exp (-0.5 * x * x) / sigma / 6.2832;
 }
 
 void main (void)
@@ -33,13 +34,12 @@ void main (void)
       scanline += kernel2[size2 + i] * kernel2[size2 + j] *
         texture2D (tex, pos + vec2 (i, j) / resolution).r;
   }
-  scanline *= 1.5*12.0;
+  scanline *= 1.45*12.0;
+//    scanline *= 1.5*12.0;
 
   vec3 col = vec3 (0.0);
 
-  if (pixcolor == 0) col += scanline * vec3 (0.8, 0.9, 1.0);
-  else if (pixcolor == 1) col += scanline * vec3 (0.0, 0.6, 0.0);
-  else col += scanline * vec3 (0.7, 0.4, 0.0);
-  col += vec3 (0.10, 0.15, 0.10);
+  col += scanline * vec3 (0.7, 0.4, 0.0);
+  col += vec3 (0.08, 0.05, 0.0);
   gl_FragColor = vec4 (col, 1.0);
 }
